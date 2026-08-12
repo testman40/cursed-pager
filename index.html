@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ja" class="title-theme-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>呪いのポケベル</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="game-app" aria-busy="true">
+      <section id="stage" aria-label="呪いのポケベル">
+        <div id="background-a" class="background-layer background-cover focal-center"></div>
+        <div id="background-b" class="background-layer background-cover focal-center"></div>
+        <div id="photo-vignette" aria-hidden="true"></div>
+        <div id="memory-vignette" aria-hidden="true"></div>
+        <div id="dark-overlay" aria-hidden="true"></div>
+        <div id="flash-overlay" aria-hidden="true"></div>
+
+        <div id="smartphone-status" aria-live="polite">
+          <span class="signal-dot"></span>
+          <span id="smartphone-label">圏外</span>
+        </div>
+
+        <div id="pager-ui" aria-hidden="true">
+          <img
+            data-src="assets/images/ui/pager_display_v101.webp"
+            alt=""
+            draggable="false"
+          />
+          <div class="pager-screen-mask"></div>
+          <output id="pager-code" aria-label="ポケベル表示"></output>
+          <output id="pager-caption" aria-live="polite"></output>
+        </div>
+
+        <div id="story-image-ui" aria-hidden="true">
+          <img id="story-image" class="cg-contain" alt="" draggable="false" />
+        </div>
+
+        <section
+          id="choice-overlay"
+          aria-hidden="true"
+          aria-labelledby="choice-title"
+        >
+          <div class="choice-panel">
+            <p id="choice-title">最後の選択</p>
+            <div id="choice-list" role="group" aria-label="最後の選択肢"></div>
+          </div>
+        </section>
+
+        <section id="ending-overlay" aria-hidden="true">
+          <div class="ending-panel">
+            <p id="ending-kicker"></p>
+            <h2 id="ending-title"></h2>
+            <div id="ending-credits" aria-label="エンドロール"></div>
+            <div
+              id="ending-credit-card"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p id="ending-credit-heading"></p>
+              <p id="ending-credit-body"></p>
+              <div id="ending-credit-groups" hidden></div>
+              <div id="ending-theme-credit" hidden>
+                <p id="ending-theme-label"></p>
+                <p id="ending-theme-title"></p>
+                <p id="ending-theme-source"></p>
+              </div>
+            </div>
+            <p id="ending-instruction">ロードまたは最初からを選択してください。</p>
+            <p id="ending-skip-instruction" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <div
+          id="chapter-title"
+          role="button"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="chapter-title-inner">
+            <p id="chapter-title-text"></p>
+            <p id="chapter-title-instruction"></p>
+          </div>
+        </div>
+
+        <section
+          id="text-box"
+          role="button"
+          tabindex="0"
+          aria-label="本文。クリックまたはEnterキーで進みます"
+        >
+          <div id="speaker"></div>
+          <p id="message"></p>
+          <span id="continue-mark" aria-hidden="true">▼</span>
+        </section>
+
+        <header id="hud">
+          <div>
+            <span id="scene-number">SC0001</span>
+            <span id="scene-name">雨の山荘へ到着</span>
+          </div>
+          <div id="progress">0 / 132</div>
+        </header>
+
+        <div id="mobile-quick-controls" aria-label="モバイル操作">
+          <button
+            id="mobile-mute-button"
+            type="button"
+            aria-label="ゲーム音声をミュート"
+            aria-pressed="false"
+          >
+            ミュート
+          </button>
+          <button
+            id="mobile-auto-button"
+            type="button"
+            aria-label="AUTOテキスト送りを有効にする"
+            aria-pressed="false"
+          >
+            AUTO OFF
+          </button>
+          <button
+            id="mobile-menu-button"
+            type="button"
+            aria-controls="controls"
+            aria-expanded="false"
+          >
+            メニュー
+          </button>
+        </div>
+
+        <button
+          id="mobile-controls-backdrop"
+          type="button"
+          aria-label="メニューを閉じる"
+          hidden
+        ></button>
+
+        <div id="controls">
+          <div id="mobile-controls-header">
+            <span>メニュー</span>
+            <button id="mobile-controls-close" type="button">閉じる</button>
+          </div>
+          <div id="volume-controls" role="group" aria-label="ゲーム音量設定">
+            <label for="master-volume">音量</label>
+            <input
+              id="master-volume"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="35"
+              aria-label="ゲーム音量"
+            />
+            <output id="master-volume-value" for="master-volume">35%</output>
+            <button
+              id="mute-button"
+              type="button"
+              aria-label="ゲーム音声をミュート"
+              aria-pressed="false"
+            >
+              ミュート
+            </button>
+          </div>
+          <button
+            id="auto-button"
+            type="button"
+            aria-label="AUTOテキスト送りを有効にする"
+            aria-pressed="false"
+          >
+            AUTO OFF
+          </button>
+          <button id="load-button" type="button">ロード</button>
+          <button id="restart-button" type="button">最初から</button>
+        </div>
+      </section>
+
+      <section id="start-overlay">
+        <div class="start-card">
+          <p class="eyebrow">SOUND NOVEL</p>
+          <h1>呪いのポケベル</h1>
+          <p class="subtitle">序章　2026年の再会</p>
+          <div class="start-actions">
+            <button id="start-button" type="button" disabled>序章</button>
+            <button id="start-load-button" type="button" disabled>ロード</button>
+            <button id="materials-button" type="button">設定資料</button>
+            <button id="update-history-button" type="button">アップデート履歴</button>
+            <button id="developer-info-button" type="button">
+              開発者インフォメーション
+            </button>
+          </div>
+          <p class="title-version">Version 1.02</p>
+          <p id="loading-status" role="status">ゲームを準備しています…</p>
+        </div>
+      </section>
+
+      <section id="materials-overlay" aria-hidden="true">
+        <div
+          id="materials-dialog"
+          class="materials-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="materials-title"
+          tabindex="-1"
+        >
+          <header class="materials-header">
+            <div>
+              <p class="eyebrow">ARCHIVE</p>
+              <h2 id="materials-title">設定資料</h2>
+            </div>
+            <button id="materials-back-button" type="button">タイトルへ戻る</button>
+          </header>
+          <div class="materials-layout">
+            <nav class="character-index" aria-label="登場人物一覧">
+              <h3>登場人物</h3>
+              <div id="character-list"></div>
+            </nav>
+            <article
+              id="character-profile"
+              class="character-profile"
+              aria-live="polite"
+              tabindex="0"
+            ></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="information-overlay" aria-hidden="true">
+        <div
+          id="information-dialog"
+          class="information-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="information-title"
+          tabindex="-1"
+        >
+          <header class="information-header">
+            <div>
+              <p id="information-kicker" class="eyebrow">INFORMATION</p>
+              <h2 id="information-title"></h2>
+            </div>
+            <button id="information-close-button" type="button">閉じる</button>
+          </header>
+          <div id="information-content" class="information-content" tabindex="0">
+            <article id="update-history-panel" class="information-article" hidden>
+              <section class="information-section update-entry">
+                <h3>Version 1.02</h3>
+                <p class="information-date">2026年8月12日更新</p>
+                <ul>
+                  <li>AUTOテキスト送り機能を追加</li>
+                  <li>PC／スマートフォン向けAUTO操作UIを追加</li>
+                  <li>選択肢や演出中のAUTO停止処理を追加</li>
+                  <li>PC／スマートフォンでの表示・操作性を調整</li>
+                </ul>
+              </section>
+              <section class="information-section update-entry">
+                <h3>Version 1.01</h3>
+                <p class="information-date">2026年8月1日更新</p>
+                <p>
+                  物語と設定の整合性を高めるため、一部の台詞、地の文、時系列表現を調整しました。
+                </p>
+                <ul>
+                  <li>ポケベルのメッセージ表示順を調整</li>
+                  <li>一部の人物心理と台詞を修正</li>
+                  <li>第五章の時間関係を分かりやすく調整</li>
+                  <li>エンドロールの仕様と関連資料を同期</li>
+                  <li>本文進捗数の表示を修正</li>
+                  <li>その他、軽微な文章と演出を調整</li>
+                </ul>
+                <p>
+                  物語の基本構成、エンディングの分岐条件、セーブデータの形式に変更はありません。
+                </p>
+                <p>Ver1.00のセーブデータは、Ver1.01でも引き続き利用できます。</p>
+              </section>
+            </article>
+
+            <article id="developer-info-panel" class="information-article" hidden>
+              <p>『呪いのポケベル』をプレイしていただき、ありがとうございます。</p>
+              <p>
+                本作は、AIを活用した物語構成、画像制作、音楽・効果音演出、ゲーム実装を組み合わせて制作したフィクション作品です。
+              </p>
+              <p>
+                制作したWebサイト、ゲーム、AIコンテンツなどは、以下のポートフォリオで紹介しています。
+              </p>
+
+              <section class="information-section">
+                <h3>AI・Web制作ポートフォリオ</h3>
+                <p>
+                  AIを活用して制作したWebサイト、ゲーム、動画制作支援ツールなどを紹介しています。
+                </p>
+                <a
+                  class="information-link-button"
+                  href="https://ai-web-creator-portfolio.tanaka3sai.chatgpt.site/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >開発者ポートフォリオを見る</a>
+              </section>
+
+              <section class="information-section">
+                <h3>姉妹ゲーム</h3>
+                <h4>午前二時の返却口</h4>
+                <p>
+                  深夜の返却口を舞台にした、短編ホラーゲームです。<br />
+                  『呪いのポケベル』とあわせてお楽しみください。
+                </p>
+                <a
+                  class="information-link-button"
+                  href="https://serene-sawine-fca7a0.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >『午前二時の返却口』をプレイする</a>
+              </section>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal-error" role="alert" hidden></div>
+
+      <div id="modal-backdrop" class="modal-backdrop" hidden>
+        <section
+          id="save-load-dialog"
+          class="save-load-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dialog-title"
+          tabindex="-1"
+        >
+          <header class="dialog-header">
+            <p class="eyebrow">SAVE / LOAD</p>
+            <h2 id="dialog-title"></h2>
+          </header>
+          <div id="dialog-content"></div>
+          <p id="dialog-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
