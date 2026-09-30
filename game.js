@@ -6586,3 +6586,17 @@ MOBILE_BACKGROUND_QUERY.addEventListener("change", () => {
 });
 
 loadGame().catch(showFatalError);
+
+// ---------- 素材の簡易的な持ち出し防止(右クリック保存・コピー・ドラッグ保存の抑止) ----------
+document.addEventListener("contextmenu", (e) => e.preventDefault());
+document.addEventListener("dragstart", (e) => e.preventDefault());
+document.addEventListener("copy", (e) => {
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA") return; // 音量設定などの入力欄は除外
+  e.preventDefault();
+});
+document.addEventListener("selectstart", (e) => {
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return; // 入力欄は除外
+  e.preventDefault();
+});
